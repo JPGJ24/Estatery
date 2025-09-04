@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +12,7 @@ import PropertyCard from "../ui/property-card";
 
 const HeroSection = () => {
   return (
-    <section className="py-0 bg-[#f7f7fd]">
+    <section className="py-0 bg-[#f7f7fd]" data-testid="hero-section">
       <div className="grid grid-cols-1 lg:grid-cols-2 justify-center max-w-7xl mx-4 lg:mx-auto">
         <div className="flex flex-col space-y-12">
           <div className="flex flex-col justify-center mt-20">

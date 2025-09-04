@@ -1,5 +1,5 @@
 "use client";
-
+import React from "react";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -8,7 +8,10 @@ import { ChevronRight } from "lucide-react";
 
 const FeaturedProperties = () => {
   return (
-    <section className="flex items-center justify-center">
+    <section
+      className="flex items-center justify-center"
+      data-testid="featured-properties"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center justify-center py-12 max-w-7xl">
         <div className="relative">
           <div className="rounded-xl overflow-hidden  flex justify-center lg:justify-start">
