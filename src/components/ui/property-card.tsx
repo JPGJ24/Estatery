@@ -1,182 +1,81 @@
 "use client";
-
+import React from "react";
 import Image from "next/image";
-import { MapPin, Bed, Bath, Car, Maximize } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Property } from "@/interface";
-import { usePriceFormatter } from "@/hooks/usePriceFormatter";
-import Link from "next/link";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 
 interface PropertyCardProps {
-  property: Property;
-  viewMode?: "grid" | "list" | "map";
+  image: string;
+  price: string;
+  period?: string;
+  title: string;
+  address: string;
+  beds: number;
+  baths: number;
+  area: string;
+  className?: string;
+  imageHeight?: string;
 }
 
-export function PropertyCard({
-  property,
-  viewMode = "grid",
-}: PropertyCardProps) {
-  const { formatPrice } = usePriceFormatter();
-
-  const isList = viewMode === "list";
-
+const PropertyCard = ({
+  image,
+  price,
+  period = "",
+  title,
+  address,
+  beds,
+  baths,
+  area,
+  className = "",
+  imageHeight = "h-48",
+}: PropertyCardProps) => {
   return (
-    <div
-      className={`property-card bg-white rounded-xl shadow-sm border overflow-hidden group ${
-        isList ? "flex flex-col md:flex-row" : ""
-      }`}
+    <Card
+      className={`overflow-hidden rounded-xl shadow-md border border-primary-foreground ${className}`}
     >
-      {/* Image */}
-      <div className={`relative ${isList ? "md:w-80 flex-shrink-0" : ""}`}>
-        <div
-          className={`overflow-hidden ${
-            isList ? "aspect-[4/3] md:aspect-[3/2]" : "aspect-[4/3]"
-          }`}
-        >
-          <Image
-            width={1000}
-            height={1000}
-            src={property.images[0]}
-            alt={property.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-
-        {/* Overlay only in grid */}
-        {!isList && (
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        )}
-
-        {/* Featured */}
-        {property.featured && (
-          <Badge className="absolute top-3 left-3 brand-light-purple-bg text-white">
-            featured
-          </Badge>
-        )}
-
-        {/* Sale/Rent */}
-        <Badge
-          variant="secondary"
-          className="absolute bottom-3 left-3 bg-gray-100 backdrop-blur-sm"
-        >
-          {property.priceType === "sale" ? "sale" : "rent"}
-        </Badge>
+      <div className={`relative ${imageHeight} w-full`}>
+        <Image src={image} alt={title} fill className="object-cover" />
       </div>
 
-      {/* Content */}
-      <div className={`${isList ? "flex-1 p-6" : "p-5"}`}>
-        {/* Price */}
-        <div className="text-2xl font-bold brand-primary mb-2">
-          {formatPrice(property.price)}
-        </div>
-
-        {/* Title */}
-        <h3
-          className={`font-semibold brand-purple mb-2 line-clamp-2 ${
-            isList ? "text-xl" : "text-lg"
-          }`}
-        >
-          {property.name}
-        </h3>
-
-        {/* Location */}
-        <div className="flex items-center text-gray-600 mb-4">
-          <MapPin className="w-4 h-4 mr-1" />
-          <span className="text-sm">
-            {property.location.zone}, {property.location.city}
-          </span>
-        </div>
-
-        {/* Description only in list */}
-        {isList && (
-          <p className="text-gray-700 text-sm mb-4 line-clamp-2">
-            {property.description}
-          </p>
-        )}
-
-        {/* Details */}
-        <div
-          className={`text-sm text-gray-600 mb-4 ${
-            isList ? "flex gap-6" : "flex gap-4"
-          }`}
-        >
-          <div className="flex items-center gap-1">
-            <Bed className="w-4 h-4" />
-            <span>{property.details.bedrooms}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Bath className="w-4 h-4" />
-            <span>{property.details.bathrooms}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Car className="w-4 h-4" />
-            <span>{property.details.parking}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Maximize className="w-4 h-4" />
-            <span>{property.details.area}m²</span>
-          </div>
-        </div>
-
-        {/* Amenities */}
-        <div className="flex flex-wrap gap-1 mb-4">
-          {property.amenities
-            .slice(0, isList ? 4 : 3)
-            .map((amenity: string) => (
-              <Badge key={amenity} variant="outline" className="text-xs">
-                {amenity}
-              </Badge>
-            ))}
-          {property.amenities.length > (isList ? 4 : 3) && (
-            <Badge variant="outline" className="text-xs">
-              +{property.amenities.length - (isList ? 4 : 3)} more
-            </Badge>
+      <CardHeader className="px-4 pb-0">
+        <p className="text-2xl font-bold text-primary">
+          {price}{" "}
+          {period && (
+            <span className="text-gray-500 text-sm font-normal">{period}</span>
           )}
-        </div>
+        </p>
+        <h3 className="text-2xl font-semibold text-gray-600">{title}</h3>
+        <p className="text-gray-500 text-sm">{address}</p>
+      </CardHeader>
 
-        {/* Footer */}
-        <div
-          className={`flex ${
-            isList
-              ? "justify-between items-end"
-              : "items-center justify-between"
-          }`}
-        >
-          {/* Info of the agent */}
-          <div className="flex items-center gap-2">
-            <Image
-              width={1000}
-              height={1000}
-              src={property.agent.image}
-              alt={property.agent.name}
-              className={`${
-                isList ? "w-10 h-10" : "w-8 h-8"
-              } rounded-full object-cover`}
-            />
-            <div>
-              <p className="text-sm font-medium text-gray-900">
-                {property.agent.name}
-              </p>
-              {isList && (
-                <p className="text-xs text-gray-500">
-                  ⭐ {property.agent.rating}
-                </p>
-              )}
-            </div>
-          </div>
+      <CardContent className="px-4">
+        <div className="border-t border-primary-foreground my-0" />
+      </CardContent>
 
-          {/* Button */}
-          <Link href={`/property/${property.idOwner}`}>
-            <Button
-              size={isList ? "default" : "sm"}
-              className="brand-primary-bg hover:bg-brand-primary/90 text-white cursor-pointer"
-            >
-              View Details
-            </Button>
-          </Link>
+      <CardFooter className="flex items-center gap-6 px-4 pb-4 text-gray-600 text-sm">
+        <div className="flex items-center gap-1">
+          <Image src="/icons/bed.svg" alt="Bed" width={24} height={24} />
+          <span>{beds}</span>
         </div>
-      </div>
-    </div>
+        <div className="flex items-center gap-1">
+          <Image
+            src="/icons/bathroom.svg"
+            alt="Bathroom"
+            width={24}
+            height={24}
+          />
+          <span>{baths}</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <Image src="/icons/area.svg" alt="Area" width={24} height={24} />
+          <span>{area}</span>
+        </div>
+      </CardFooter>
+    </Card>
   );
-}
+};
+export default PropertyCard;

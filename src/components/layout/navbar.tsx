@@ -1,166 +1,126 @@
 "use client";
 
-import { useState } from "react";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import React, { useState } from "react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/ui/logo";
-import Link from "next/link";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-
-  const isActive = (path: string) => {
-    if (path === "/") {
-      return pathname === "/";
-    }
-    return pathname.startsWith(path);
-  };
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50">
+    <header className="bg-white/95 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex-shrink-0">
-            <Logo />
-          </Link>
+          {/* Logo */}
+          <div className="flex items-center">
+            <div className="flex items-center space-x-2">
+              <Image
+                src="/assets/logo-estatery.png"
+                alt="Logo"
+                width={128}
+                height={128}
+                objectFit="contain"
+              />
+            </div>
+          </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8 w-full justify-center ">
-            <Link
-              href="/"
-              className={`font-medium transition-colors ${
-                isActive("/")
-                  ? "text-primary"
-                  : "text-gray-700 hover:text-primary"
-              }`}
+          <nav className="hidden md:flex items-center space-x-8">
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
             >
-              Home
-            </Link>
-            <Link
-              href="/properties"
-              className={`font-medium transition-colors ${
-                isActive("/properties")
-                  ? "text-primary"
-                  : "text-gray-700 hover:text-primary"
-              }`}
+              Rent
+            </a>
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
             >
-              Properties
-            </Link>
-            <Link
-              href="/owners"
-              className={`font-medium transition-colors ${
-                isActive("/owners")
-                  ? "text-primary"
-                  : "text-gray-700 hover:text-primary"
-              }`}
+              Buy
+            </a>
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
             >
-              Owners
-            </Link>
-            <Link
-              href="/compare"
-              className={`font-medium transition-colors ${
-                isActive("/compare")
-                  ? "text-primary"
-                  : "text-gray-700 hover:text-primary"
-              }`}
-            >
-              Compare
-            </Link>
-            <Link
-              href="/agents"
-              className={`font-medium transition-colors ${
-                isActive("/agents")
-                  ? "text-primary"
-                  : "text-gray-700 hover:text-primary"
-              }`}
-            >
-              Agents
-            </Link>
+              Sell
+            </a>
+            <div className="relative group">
+              <button className="flex items-center text-gray-700 hover:text-indigo-600 transition-colors font-medium">
+                Manage Property
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </button>
+            </div>
+            <div className="relative group">
+              <button className="flex items-center text-gray-700 hover:text-indigo-600 transition-colors font-medium">
+                Resources
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </button>
+            </div>
+          </nav>
+
+          {/* Desktop Auth Buttons */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button variant="secondary">Login</Button>
+            <Button variant="primary">Sign up</Button>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-700 cursor-pointer"
-            >
-              {isOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </Button>
-          </div>
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden p-2"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
+          </button>
         </div>
 
-        {/* Mobile menu */}
-        {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
-              <Link
-                href="/"
-                onClick={() => setIsOpen(false)}
-                className={`block px-3 py-2 font-medium ${
-                  isActive("/")
-                    ? "text-primary bg-brand-light"
-                    : "text-gray-700 hover:text-primary"
-                }`}
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden py-4 border-t border-gray-100">
+            <div className="flex flex-col space-y-4">
+              <a
+                href="#"
+                className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
               >
-                Home
-              </Link>
-              <Link
-                href="/properties"
-                onClick={() => setIsOpen(false)}
-                className={`block px-3 py-2 font-medium ${
-                  isActive("/properties")
-                    ? "text-primary bg-brand-light"
-                    : "text-gray-700 hover:text-primary"
-                }`}
+                Rent
+              </a>
+              <a
+                href="#"
+                className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
               >
-                Properties
-              </Link>
-              <Link
-                href="/owners"
-                onClick={() => setIsOpen(false)}
-                className={`block px-3 py-2 font-medium ${
-                  isActive("/owners")
-                    ? "text-primary bg-brand-light"
-                    : "text-gray-700 hover:text-primary"
-                }`}
+                Buy
+              </a>
+              <a
+                href="#"
+                className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
               >
-                Owners
-              </Link>
-              <Link
-                href="/compare"
-                onClick={() => setIsOpen(false)}
-                className={`block px-3 py-2 font-medium ${
-                  isActive("/compare")
-                    ? "text-primary bg-brand-light"
-                    : "text-gray-700 hover:text-primary"
-                }`}
+                Sell
+              </a>
+              <a
+                href="#"
+                className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
               >
-                Compare
-              </Link>
-              <Link
-                href="/agents"
-                onClick={() => setIsOpen(false)}
-                className={`block px-3 py-2 font-medium ${
-                  isActive("/agents")
-                    ? "text-primary bg-brand-light"
-                    : "text-gray-700 hover:text-primary"
-                }`}
+                Manage Property
+              </a>
+              <a
+                href="#"
+                className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
               >
-                Agents
-              </Link>
+                Resources
+              </a>
+              <div className="pt-4 border-t border-gray-100 flex flex-col space-y-3">
+                <Button variant="secondary">Login</Button>
+                <Button variant="primary">Sign up</Button>
+              </div>
             </div>
           </div>
         )}
       </div>
-    </nav>
+    </header>
   );
 };
 

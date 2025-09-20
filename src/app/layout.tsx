@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
-import Footer from "@/components/layout/footer";
-import { PropertiesProvider } from "@/contexts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Million",
-  description: "Landing page for Million",
+  title: "Estatery",
+  description: "Landing page for Estarey",
 };
 
 export default function RootLayout({
@@ -31,11 +29,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <PropertiesProvider>
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-        </PropertiesProvider>
+        <Navbar />
+        <main>{children}</main>
       </body>
     </html>
   );
